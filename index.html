@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        #container {
+            padding: 20px;
+            transition: all 0.5s;
+        }
+        .text-xin-loi {
+            color: #d63384;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .heart-btn {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            animation: pulse 1s infinite;
+            user-select: none;
+            transition: transform 0.3s;
+        }
+        .heart-btn:active { transform: scale(0.8); }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        .instruction {
+            color: #ff4d6d;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        /* Hiệu ứng tim bay */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 3s linear forwards;
+            z-index: -1;
+        }
+        @keyframes float {
+            to {
+                transform: translateY(-110vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="step1">
+            <div class="text-xin-loi">Ck xin lỗi cục cưng của ck,<br>em hãy tha lỗi cho ck nha</div>
+            <div class="heart-btn" onclick="sayThanks()">❤️</div>
+            <div class="instruction">Nếu em đồng ý thì hãy bấm vào trái tim nha</div>
+        </div>
+
+        <div id="step2" class="hidden">
+            <div class="text-xin-loi">Cảm ơn em đã bỏ qua cho ck,<br>em hãy trả lời cho ck biết nhen</div>
+            <div style="font-size: 50px;">🥰😘</div>
+        </div>
+    </div>
+
+    <script>
+        function sayThanks() {
+            // Chuyển nội dung
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            
+            // Tạo trái tim bay xung quanh
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 3000);
+        }
+    </script>
+</body>
+</html>
